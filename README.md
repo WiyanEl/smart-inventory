@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Inventory Dashboard
 
-## Getting Started
+A simple inventory dashboard built as part of a technical test.  
+This application fetches inventory data from an external API, processes it on the server side, and displays a categorized inventory dashboard with basic stock management features.
 
-First, run the development server:
+---
 
+## 🚀 Tech Stack
+
+- **Next.js (App Router)**
+- **TypeScript**
+- **Tailwind CSS**
+- **Axios**
+- **Node.js**
+
+---
+
+## 📦 Features
+
+- Fetch inventory data from external API
+- Server-side API proxy to avoid CORS issues
+- Data normalization and cleaning:
+- Remove items with empty `id` or `name`
+- Group inventory items by category
+- Display total value per category
+- Sort categories by total value (descending)
+- Search inventory items by name
+- Decrease item stock (`-1`)
+- Delete inventory item
+- Responsive UI (desktop & mobile friendly)
+
+---
+
+## 🧠 Implementation Details
+
+### API Handling
+The external API is accessed through a **Next.js API route**:
+
+
+This approach is used to:
+- Prevent CORS issues on the client side
+- Centralize data fetching logic
+- Allow easier data transformation before reaching the UI
+
+---
+
+### Data Processing
+Before rendering, the data is processed to:
+
+- Filter invalid items:
+- Items with empty `id`
+- Items with empty `name`
+- Group items by `category`
+- Calculate total inventory value per category:
+
+- Sort categories by total value (highest first)
+
+---
+
+### State Management
+- Inventory data is stored in local component state
+- Stock reduction and delete actions update the local state directly
+- No external state management library is used to keep the implementation simple and clear
+
+---
+
+## 📱 Responsive Design
+The layout adapts for smaller screens:
+- Category cards stack vertically
+- Buttons remain accessible and readable on mobile devices
+
+---
+
+## 🛠️ Getting Started
+
+### Install dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+pnpm install
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+pnpm dev -> http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+pnpm build
